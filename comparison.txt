@@ -1,0 +1,31 @@
+Docker Image Comparison
+
+Fat Image:
+
+* Image size: 6.16 GB
+* Contains full Python runtime and additional system packages.
+* Easier to build and debug.
+* Includes unnecessary build dependencies in the final image.
+
+Slim Image:
+
+* Image size: 5.18 GB
+* Uses a multi-stage build process.
+* Contains only the runtime environment, application code, and model.
+* Smaller attack surface and fewer unnecessary tools.
+
+Layer Comparison:
+
+* Fat image contains more layers due to package installation and build dependencies.
+* Slim image contains fewer layers and excludes temporary build tools from the final image.
+
+Optimization Suggestions:
+
+* Remove unused Python dependencies.
+* Use smaller base images when possible.
+* Compress or quantize the model.
+* Use Docker multi-stage builds to separate build and runtime environments.
+* Clean temporary files and package caches during image creation.
+
+Conclusion:
+The slim image is approximately 0.98 GB smaller than the fat image and is better suited for production deployment.

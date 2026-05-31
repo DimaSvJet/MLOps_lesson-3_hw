@@ -1,0 +1,108 @@
+# HW_03 – Dockerized PyTorch Image Classifier
+
+## Project Description
+
+This project demonstrates containerization of a machine learning inference service using PyTorch and Docker.
+
+The project uses the pre-trained MobileNetV2 model from torchvision. The model is converted to TorchScript format and saved as a `.pt` file. An inference script loads the model and performs image classification, returning the top-3 predicted classes.
+
+Two Docker images were created:
+
+- **Fat image** – contains the full Python environment and all dependencies.
+- **Slim image** – built using a multi-stage Docker build to reduce image size and remove unnecessary build dependencies.
+
+---
+
+## Project Structure
+
+```text
+HW_03_SVITLYID/
+├── model/
+│   └── traced_model.pt
+├── inference.py
+├── model_utils.py
+├── save_model.py
+├── requirements.txt
+├── Dockerfile.fat
+├── Dockerfile.slim
+├── install_dev_tools.sh
+├── comparison.txt
+└── README.md
+```
+
+---
+
+## Requirements
+
+- Docker Desktop
+- Python 3.9+
+- pip
+
+---
+
+## Generate TorchScript Model
+
+Run:
+
+```bash
+python save_model.py
+```
+
+This creates:
+
+```text
+model/traced_model.pt
+```
+
+---
+
+## Run Inference Locally
+
+```bash
+python inference.py image.jpg
+```
+
+The script outputs the top-3 predicted classes.
+
+---
+
+## Build Fat Image
+
+```bash
+docker build -f Dockerfile.fat -t ml-fat .
+```
+
+---
+
+## Build Slim Image
+
+```bash
+docker build -f Dockerfile.slim -t ml-slim .
+```
+
+---
+
+## Run Fat Image
+
+```bash
+docker run --rm ml-fat image.jpg
+```
+
+---
+
+## Run Slim Image
+
+```bash
+docker run --rm ml-slim image.jpg
+```
+
+---
+
+## Image Comparison
+
+Image sizes:
+
+- Fat image: 6.16 GB
+- Slim image: 5.18 GB
+
+The slim image uses a multi-stage build process and removes unnecessary build dependencies from the final runtime image.
